@@ -1,0 +1,74 @@
+.sky-host {
+    container-type: inline-size;
+    min-width: 0;
+    color: #1c343c;
+}
+.sky-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 4px 12px 12px;
+}
+.sky-toolbar .sky-tool {
+    margin: 0;
+    min-width: 31px;
+    min-height: 30px;
+    padding: 4px 9px;
+    font: inherit;
+    font-size: .78rem;
+    line-height: 1.15;
+    cursor: pointer;
+}
+.sky-toolbar [data-map-action^="zoom-"]:nth-child(-n+2) {font-size: 1.12rem; padding: 0 9px;}
+.sky-gesture-hint, .sky-note {font-size: .73rem; line-height: 1.45; color: #50636c;}
+.sky-gesture-hint {margin-left: auto;}
+.sky-layout {display: grid; grid-template-columns: minmax(0,1fr) clamp(145px,22%,220px); gap: 10px; align-items: start;}
+.sky-plot-column,.sky-rail,.sky-context {min-width: 0;}
+.sky-main {display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; border-radius: 4px;}
+.sky-main:focus-visible {outline: 2px solid #007b81; outline-offset: 2px;}
+.sky-axis-tick {font: 13px system-ui,sans-serif; fill: #4c626a;}
+.sky-axis-name {font: 600 13px system-ui,sans-serif; fill: #2e4752;}
+.sky-point-label {font: 650 13px system-ui,sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round;}
+.sky-source {cursor: pointer;}
+.sky-centre {cursor: grab;}
+.sky-grabbing, .sky-grabbing * {cursor: grabbing;}
+.sky-centre:focus-visible {outline: none;}
+.sky-centre:focus-visible circle {stroke: #161f20; stroke-dasharray: 2 2;}
+.sky-rail {display: grid; gap: 14px; padding: 7px 9px 0 0;}
+.sky-subhead {margin: 0 0 5px; font-size: .82rem; line-height: 1.25; color: #263f49;}
+.sky-inset svg,.sky-flux-key > svg {display: block; width: 100%; height: auto;}
+.sky-note {margin: 3px 0 0;}
+.sky-mini-tick {font: 13px system-ui,sans-serif; fill: #4c6167;}
+.sky-inset-label {font: 600 12px system-ui,sans-serif; fill: #843548; paint-order: stroke; stroke: #fff; stroke-width: 3.2px; stroke-linejoin: round;}
+.sky-key-line {display: flex; align-items: center; gap: 4px; font-size: .74rem; line-height: 1.35; margin: 3px 0;}
+.sky-key-line svg {width: 24px; height: 14px; flex: none;}
+.sky-warning {border-left: 3px solid #b17223; padding: 6px 9px; margin: 2px 0 6px; background: #fcf4e6; color: #714815; font-size: .8rem;}
+.sky-selection {display: flex; align-items: baseline; justify-content: space-between; gap: 7px; margin: 0 12px 10px; font-size: .78rem;}
+.sky-selection strong {overflow-wrap: anywhere;}
+.sky-selection button {white-space: nowrap; font: inherit; padding: 3px 7px;}
+.sky-warning[hidden],.sky-selection[hidden] {display: none;}
+.sky-time {margin: 8px 12px 10px; padding: 10px 0 0; border-top: 1px solid #dce4e6;}
+.sky-time-head,.sky-time-shortcuts,.sky-time-ticks,.sky-time-values {display: flex; align-items: center;}
+.sky-time-head,.sky-time-ticks {justify-content: space-between;}
+.sky-time-head label {font-size: .88rem; font-weight: 650;}
+.sky-time-shortcuts {gap: 4px;}
+.sky-time-shortcuts button {padding: 3px 7px; font: inherit; font-size: .77rem;}
+.sky-time-shortcuts [aria-pressed="true"] {color: #8e1732; border-color: #b51e3d; background: #fff2f4;}
+.sky-time input[type=range] {display: block; width: 100%; margin: 5px 0 0; accent-color: #b51e3d; cursor: pointer;}
+.sky-time-ticks {font-size: .72rem; color: #50636c;}
+#pspReadout {margin-top: 8px; font-size: .78rem; line-height: 1.5;}
+.sky-time-values {flex-wrap: wrap; gap: 0 13px; color: #50636c;}
+.sky-time-values span {white-space: nowrap;}
+.sky-time-values b {font-weight: 500; color: #223b45;}
+@container (max-width: 660px) {
+    .sky-layout {display: block;}
+    .sky-rail {grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr); align-items: start; padding: 12px 9px 6px; border-top: 1px solid #dce4e6;}
+    .sky-gesture-hint {flex-basis: 100%; margin: 3px 0 0;}
+}
+@container (max-width: 460px) {
+    .sky-rail {grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 9px 15px;}
+    .sky-flux-key {grid-column: 1/-1; max-width: 230px;}
+    .sky-key-line {font-size: .72rem;}
+    .sky-toolbar {padding-bottom: 4px;}
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeerKAT–PSP Interactive Observation Planner</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./planner.css"><link rel="stylesheet" href="./map.css">
+<meta name="release-date" content="2026-12-11"><meta name="release-note" content="The interactive planner succeeds the V5 observing report. Adjust phase centres, brightness filters, time budgets and observing windows. Inspect the measured primary beam and the minimum solar separation, then export or share the proposed plan."></head>
+<body>
+<header><div><span class="eyebrow">MEERKAT &nbsp;/&nbsp; PARKER SOLAR PROBE</span><h1>MeerKAT–PSP Interactive Observation Planner</h1><p>25 February – 3 March 2027 <span class="divide">/</span> V6 · Updated <time datetime="2026-12-11">11 December 2026</time></p></div><div class="headerlinks"><span class="status">Preliminary observing plan · Pending SARAO approval</span><div aria-label="Report versions"><a href="../../">Latest planner</a> · <a href="../../versions/v5/">V5 report</a> · <a href="../../changelog.html">Version history</a></div></div></header>
+<main>
+<noscript>This planner requires JavaScript.</noscript><p id="loading" role="status">Loading the source catalogue, ephemerides and measured primary beams…</p>
+<div id="planner" hidden>
+<nav id="dateTabs" aria-label="Observation date"></nav>
+<section class="bar" aria-label="Map settings">
+<label>Number of pointings <input id="count" type="number" min="1" max="20" step="1" value="8"></label>
+<label>Minimum brightness <span class="unit"><input id="flux" type="number" min="0" step="any" value="10"><span>mJy*</span></span></label>
+<label>Reference frequency (MHz) <select id="freq"><option>856</option><option selected>1284</option><option>1712</option></select></label>
+<label>Brightness filter <select id="mode"><option value="intrinsic">Intrinsic brightness</option><option value="apparent">Apparent · best pointing</option></select></label>
+<div><span class="fieldlabel">Quick thresholds (mJy*)</span><div id="presets" class="btnrow"></div></div>
+</section>
+<div class="workspace">
+<section class="panel mapPanel"><div class="secthead"><div><span class="eyebrow">SKY GEOMETRY</span><h2 id="mapDate">Pointing map</h2></div><span class="chip">Map origin &amp; primary beam · 12:00 SAST</span></div>
+<div id="map"></div>
+<section class="window-panel" aria-labelledby="windowHeading"><h2 id="windowHeading">Observing window</h2>
+<div class="inputs">
+<label>Observing window start (SAST)<input id="windowStart" type="text" maxlength="5" placeholder="HH:MM" aria-describedby="windowError"></label>
+<label>Observing window end (SAST)<input id="windowEnd" type="text" maxlength="5" placeholder="HH:MM" aria-describedby="windowError"></label>
+<label>Minimum solar separation constraint (deg)<input id="minConstraint" type="number" min="0" max="179.999999" step="any"></label>
+<label>Near-boundary margin (deg)<input id="nearBoundary" type="number" min="0" max="180" step="any"></label>
+</div><p id="windowError" class="warn" role="status" hidden></p>
+<p id="windowTimes"></p><p id="windowSun"></p><p id="windowMotion"></p><p id="windowSummary"></p>
+</section>
+<div class="mapFoot"><strong id="visibleCount"></strong><p id="coverageStatus" aria-live="polite"></p><p id="firstStatus"></p><p>* Peak measurements use mJy/beam. Integrated, correlated and inferred flux densities use mJy. Marker size indicates intrinsic brightness at the selected frequency. The apparent-brightness map uses the highest measured response across the current pointings, including responses below 0.1.</p></div>
+</section>
+<aside>
+<section class="panel"><h2>Phase centre</h2><label>Selected pointing <select id="pointSelect"></select></label><div class="two">
+<label>East offset (°)<input id="east" type="number" step="any"></label><label>North offset (°)<input id="north" type="number" step="any"></label>
+<label>RA (ICRS, °)<input id="ra" type="number" step="any"></label><label>Dec (ICRS, °)<input id="dec" type="number" step="any"></label></div>
+<div class="layers"><label><input id="lockSeparation" type="checkbox"> Lock solar separation</label></div>
+<div class="two"><label>Reference pointing separation (deg)<input id="solarSeparation" type="number" min="0" max="179.999999" step="any" value="2.6"></label>
+<label>Position angle (deg)<input id="positionAngle" type="number" step="any"></label></div>
+<p class="small" id="lockNote" aria-live="polite"></p>
+<p class="small" id="centreInfo"></p><div class="btnrow"><button id="add">Add pointing</button><button id="remove">Remove selected</button></div><button id="uniform" class="wide">Reset to uniform pointings</button></section>
+<section class="panel"><h2>Source layers</h2><div class="layers">
+<label><input id="strict" type="checkbox" checked><span class="green">●</span> VLASS strictly unresolved</label>
+<label><input id="rfc" type="checkbox" checked><span class="orange">★</span> RFC/VLBI compact core</label>
+<label><input id="slight" type="checkbox"><span class="green">▲</span> VLASS slightly resolved</label>
+<label><input id="racs" type="checkbox"><span class="purple">◆</span> RACS supplementary</label>
+<div class="split"><label><input id="A" type="checkbox" checked> Category A · filled</label><label><input id="B" type="checkbox" checked> Category B · open</label></div>
+<label><input id="unknown" type="checkbox"> Show unknown brightness</label>
+</div></section>
+<section class="panel"><h2>Source details</h2><div id="inspector" aria-live="polite">Hover over or select a source on the map.</div></section></aside></div>
+<section class="panel tablepanel"><div class="secthead"><h2>Pointing sequence</h2><span id="tableDate"></span></div>
+<p>ICRS phase centres and the primary beam use the 12:00 SAST reference. “Covered” counts enabled candidates with reference-band beam response ≥0.1. “Above threshold” also requires sufficient apparent brightness.</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>RA (°)</th><th>Dec (°)</th><th>RA (h m s)</th><th>Dec (° ′ ″)</th><th>East (°)</th><th>North (°)</th><th>Noon separation (°)</th><th>Scan (min)</th><th>Covered</th><th>Above threshold</th><th>Window check</th><th>Current separation (°)</th><th>Minimum separation (°)</th><th>Separation margin (°)</th><th>Maximum separation (°)</th><th>Time of minimum (SAST)</th></tr></thead><tbody id="pointRows"></tbody></table></div>
+<p>Each check covers every instant in the proposed window, assuming the field could be observed at any time. Individual scans and scheduling blocks still require SARAO review. Primary beam orientation and source counts use the noon model throughout.</p></section>
+<div class="lower">
+<section class="panel"><h2>Time budget</h2><div class="inputs"><label>Observing time (h)<input id="budget" type="number" min="0" step="any"></label><label>Pointings<input id="timeCount" type="number" min="1" max="20" step="1"></label><label>Scan duration (min)<input id="duration" type="number" min="0" step="any"></label><label>Sequence repeats<input id="repeats" type="number" min="1" step="1"></label><label>Total calibration &amp; slew (min)<input id="overhead" type="number" min="0" step="any"></label></div><div class="totals" id="totals"></div><p id="budgetWarn"></p><p>Allow for a phase calibrator every 30 min. Enter the combined overhead for the day, including slews and calibrator scans.</p></section>
+<section class="panel"><h2>Export &amp; share</h2><p>Choose dates for the combined CSV. JSON saves all seven daily plans and the current display filters.</p><div id="exportDays" class="datescheck"></div><p id="proposalTotal"></p>
+<div class="btnrow"><button id="csv">Current date CSV</button><button id="multicsv">Selected dates CSV</button><button id="copyCoords">Copy pointing coordinates</button></div>
+<div class="btnrow"><button id="save">Save plan JSON</button><button id="load">Load plan JSON</button><input id="planFile" type="file" accept=".json,application/json" hidden><button id="copyLink">Copy plan link</button></div><button id="restore" class="wide">Restore default plan · all dates</button><p class="small">A plan link restores all seven days. Save a JSON copy to exchange or archive a plan.</p><p id="notice" role="status"></p></section>
+</div>
+<footer><span>MeerKAT–PSP · V6</span><a href="./data-notes.html">Data credits &amp; FIRST coverage</a><a href="./data/first_components.csv" download>FIRST components (CSV)</a><a href="./data/first_matches.csv" download>FIRST associations (CSV)</a><a href="https://doi.org/10.48479/wdb0-h061">SARAO L-band holography ↗</a><a href="../../versions/v5/">V5 scientific reference ↗</a></footer>
+</div></main><script type="module" src="./app.js"></script></body></html>

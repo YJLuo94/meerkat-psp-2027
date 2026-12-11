@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Data credits and FIRST coverage · MeerKAT–PSP V6</title>
+<style>body{max-width:56rem;margin:2rem auto;padding:0 1rem;color:#17343e;font:1rem/1.55 system-ui,sans-serif}a{color:#14627b}td,th{padding:.3rem .75rem;border-bottom:1px solid #cad6db;text-align:left}table{border-collapse:collapse}</style></head>
+<body><main><a href="./">V6 planner</a> · <a href="../v5/">V5 report</a><h1>Data credits</h1>
+<p>The primary beam uses the L-band measurements of M. S. de Villiers (2023), South African Radio Astronomy Observatory.
+The planner uses three normalized Stokes I power planes, with frequency scaling at the upper band edge, and half-power contours derived from these data.
+<a href="https://doi.org/10.48479/wdb0-h061">Source data</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+<p>The Sun and Parker Solar Probe tracks use MeerKAT-site predictions from <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>.
+The V5 candidate sample combines VLASS, RFC/VLBI and RACS measurements. Measurement type, frequency and origin are available in the planner's source details.</p><h2>FIRST coverage and counterparts</h2>
+<p>The final FIRST release (2014 Dec 17) provides auxiliary L-band measurements for 257 of the 345 V5 primary sources, including 197 VLASS strictly unresolved targets and 60 RFC targets. The 1,097 standby targets have 844 matches (811 slightly resolved and 33 RACS supplementary). V6 retains the V5 membership, category, morphology and brightness model for all 1,442 targets. Source details show FIRST measurements separately. <a href="https://sundog.stsci.edu/first/catalogs/">Survey release and field definitions</a></p>
+<table>
+<thead>
+<tr>
+<th>Local date</th>
+<th style="text-align: right;">Original ±4° field with positive coarse RMS</th>
+<th style="text-align: right;">Catalogue components in field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 Feb</td>
+<td style="text-align: right;">59.0%</td>
+<td style="text-align: right;">3,835</td>
+</tr>
+<tr>
+<td>26 Feb</td>
+<td style="text-align: right;">64.7%</td>
+<td style="text-align: right;">4,165</td>
+</tr>
+<tr>
+<td>27 Feb</td>
+<td style="text-align: right;">70.4%</td>
+<td style="text-align: right;">4,347</td>
+</tr>
+<tr>
+<td>28 Feb</td>
+<td style="text-align: right;">76.1%</td>
+<td style="text-align: right;">4,657</td>
+</tr>
+<tr>
+<td>1 Mar</td>
+<td style="text-align: right;">81.8%</td>
+<td style="text-align: right;">5,025</td>
+</tr>
+<tr>
+<td>2 Mar</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">5,366</td>
+</tr>
+<tr>
+<td>3 Mar</td>
+<td style="text-align: right;">93.0%</td>
+<td style="text-align: right;">5,762</td>
+</tr>
+</tbody>
+</table>
+<p>Each fraction describes the initial eight-degree square on that date. It is independent of the editable pointing sequence or beam cut. We sampled 200 × 200 equal steps in the Sun-centred zenithal equidistant plane, weighted by the spherical solid-angle Jacobian, and used the nearest grid cell in the survey team's southern coverage image. That FITS grid has 0.075° RA × 0.05° Dec spacing. Values of zero or positions beyond the image bounds carry no positive RMS measurement. Fractions are approximate at survey edges and holes. <a href="https://sundog.stsci.edu/first/catalogs/coverage-south-3arcmin-14dec17.fits">Southern RMS map</a></p>
+<p>The union of the seven fields contains <strong>8,860 distinct FIRST components</strong>. The supplementary table retains all published components inside that union with the original peak flux density (mJy/beam), integrated flux density (mJy), local RMS (mJy/beam), fitted and deconvolved axes (arcsec FWHM), position angles (degrees east of north), published sidelobe probability and coadded field. Component names use the survey's truncated J2000 designation. Fields ending in W have a nominal centre frequency of 1,335 MHz (4,669 components), and the other fields use 1,400 MHz (4,191). A deconvolved axis of zero is a FIRST fit result at FIRST resolution. <a href="https://sundog.stsci.edu/first/nomenclature.html">Naming convention</a> · <a href="https://sundog.stsci.edu/first/catalogs/">Catalogue format</a></p>
+<p>All V5 primary and standby positions were matched spherically to the release within 5 arcsec. The calculation treats the catalogue's J2000 positions as FK5 J2000 and transforms them to ICRS. An enlarged input region includes counterparts just outside the daily plot boundaries. The radius is an exploratory positional association, particularly for lower-resolution RACS positions and structured sources. We retain every in-radius pair and flag multiple or shared matches. Here all 1,101 associations are one-to-one at this radius. Of 1,082 V5 targets in positive-RMS cells, four have no counterpart within 5 arcsec. A further 23 V5 targets coincide with published FIRST components despite having no positive RMS value in their coarse cells. Those component detections are retained. For the other 337 targets, both a positive coarse-cell RMS and an in-radius counterpart are absent. The RMS mask alone gives no source flux estimate.</p><p><a href="data/first_components.csv">Regional FIRST components (CSV)</a> · <a href="data/first_matches.csv">FIRST associations (CSV)</a></p></main></body></html>
